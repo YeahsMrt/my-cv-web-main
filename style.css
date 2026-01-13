@@ -1,0 +1,163 @@
+/* =========================
+   RESET + BASE
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f4f6f8;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  color: #fff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 36px;
+  letter-spacing: 2px;
+}
+
+.header h2 {
+  font-weight: 400;
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+.header p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.header a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(255,255,255,0.6);
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid #e0e0e0;
+}
+
+section h3 {
+  font-size: 20px;
+  margin-bottom: 14px;
+  color: #2c3e50;
+  cursor: pointer;
+  position: relative;
+}
+
+section h3::after {
+  content: "▼";
+  position: absolute;
+  right: 0;
+  font-size: 14px;
+  transition: transform 0.25s;
+}
+
+section.collapsed h3::after {
+  transform: rotate(-90deg);
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.date {
+  font-size: 13px;
+  color: #666;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+p {
+  margin-bottom: 10px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* =========================
+   PRINT (A4 PDF)
+========================= */
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  section {
+    border: none;
+    page-break-inside: avoid;
+  }
+
+  .header {
+    background: none;
+    color: #000;
+    padding: 20px 0;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}
+/* =========================
+   COLLAPSED DEFAULT
+========================= */
+
+section:not(.open) > *:not(h3) {
+  display: none;
+}
