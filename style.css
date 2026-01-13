@@ -1,163 +1,162 @@
-/* =========================
-   RESET + BASE
-========================= */
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
 }
 
+/* PAGE BACKGROUND */
 body {
-  font-family: "Poppins", sans-serif;
   background: #f4f6f8;
-  color: #222;
-  line-height: 1.6;
+  color: #0f172a;
+  line-height: 1.7;
 }
 
-/* =========================
-   HEADER
-========================= */
-
+/* HEADER */
 .header {
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  color: #fff;
-  padding: 40px 20px;
+  background: linear-gradient(135deg, #1e3a5f, #2e86c1);
+  padding: 90px 20px 80px;
   text-align: center;
+  color: #fff;
 }
 
 .header h1 {
-  font-size: 36px;
-  letter-spacing: 2px;
+  font-size: 42px;
+  letter-spacing: 3px;
+  font-weight: 600;
 }
 
 .header h2 {
+  font-size: 18px;
   font-weight: 400;
-  margin-top: 6px;
   opacity: 0.9;
+  margin-top: 10px;
 }
 
-.header p {
-  margin-top: 8px;
+.profile p,
+.profile a {
   font-size: 14px;
-}
-
-.header a {
-  color: #fff;
+  margin-top: 6px;
+  color: #eaf2f8;
   text-decoration: none;
-  border-bottom: 1px dashed rgba(255,255,255,0.6);
 }
 
-/* =========================
-   CONTAINER
-========================= */
-
+/* CONTAINER */
 .container {
   max-width: 900px;
-  margin: 40px auto;
+  margin: -50px auto 60px;
   padding: 0 20px;
 }
 
-/* =========================
-   SECTIONS
-========================= */
-
+/* SECTION CARD */
 section {
-  background: #fff;
-  border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 24px;
-  border: 1px solid #e0e0e0;
-}
-
-section h3 {
-  font-size: 20px;
-  margin-bottom: 14px;
-  color: #2c3e50;
-  cursor: pointer;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
   position: relative;
 }
 
-section h3::after {
-  content: "▼";
-  position: absolute;
-  right: 0;
-  font-size: 14px;
-  transition: transform 0.25s;
-}
-
-section.collapsed h3::after {
-  transform: rotate(-90deg);
-}
-
-/* =========================
-   CONTENT
-========================= */
-
-.item {
+/* TITLE */
+section h3 {
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
   display: flex;
   justify-content: space-between;
-  margin-bottom: 10px;
+  align-items: center;
 }
 
-.date {
-  font-size: 13px;
-  color: #666;
+/* ARROW */
+section h3::after {
+  content: "▼";
+  font-size: 14px;
+  transition: transform 0.25s ease;
+}
+
+section.open h3::after {
+  transform: rotate(180deg);
+}
+
+/* COLLAPSED DEFAULT */
+section:not(.open) > *:not(h3) {
+  display: none;
+}
+
+/* TEXT */
+section p,
+section li {
+  font-size: 14.8px;
+  color: #334155;
 }
 
 ul {
-  padding-left: 20px;
+  list-style: none;
+  margin-top: 12px;
 }
 
-li {
-  margin-bottom: 6px;
-}
-
-p {
+ul li {
+  padding-left: 18px;
   margin-bottom: 10px;
+  position: relative;
 }
 
-/* =========================
-   FOOTER
-========================= */
+ul li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #2e86c1;
+  font-size: 18px;
+}
 
+/* ITEM */
+.item span {
+  float: right;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* FOOTER */
 footer {
   text-align: center;
-  padding: 20px;
+  padding: 40px;
   font-size: 13px;
-  color: #777;
+  color: #64748b;
 }
 
-/* =========================
-   PRINT (A4 PDF)
-========================= */
-
-@media print {
-  body {
-    background: #fff;
-    color: #000;
+/* MOBILE */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 32px;
   }
 
   section {
-    border: none;
-    page-break-inside: avoid;
+    padding: 22px;
   }
 
-  .header {
-    background: none;
-    color: #000;
-    padding: 20px 0;
-  }
-
-  a {
-    color: #000;
-    text-decoration: none;
+  .item span {
+    float: none;
+    display: block;
+    margin-top: 4px;
   }
 }
-/* =========================
-   COLLAPSED DEFAULT
-========================= */
 
-section:not(.open) > *:not(h3) {
-  display: none;
+/* PRINT */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  section {
+    box-shadow: none;
+  }
+
+  section {
+    display: block !important;
+  }
+
+  section > * {
+    display: block !important;
+  }
 }
